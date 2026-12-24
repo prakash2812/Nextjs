@@ -1,5 +1,5 @@
 import React from 'react';
-
+import { notFound } from 'next/navigation';
 interface Props {
     productId: string;
     reviewId: string;
@@ -10,6 +10,10 @@ interface ReviewProps {
 }
 const Page = async ({ params }: ReviewProps) => {
     const { productId, reviewId } = await params;
+
+    if (Number(reviewId) >= 1000) {
+        return notFound();
+    }
 
     return (
         <div>
