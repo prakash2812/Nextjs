@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import React from 'react';
+import Login from '../(auth)/login/page';
 
 const geistSans = Geist({
     variable: '--font-geist-sans',
@@ -22,27 +23,45 @@ export default function RootLayout({
     users,
     revenue,
     notifications,
+    login,
 }: Readonly<{
     children: React.ReactNode;
     users: React.ReactNode;
     revenue: React.ReactNode;
     notifications: React.ReactNode;
+    login: React.ReactNode;
 }>) {
+    const isLogin = false;
+
     return (
         <html lang='en'>
             <body
                 className={`${geistSans.variable} ${geistMono.variable} antialiased`}
             >
-                <div>{children}</div>
-                <div style={{ display: 'flex' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        {users}
-                        {revenue}
-                    </div>
-                    <div style={{ display: 'flex', flex: 1 }}>
-                        {notifications}
-                    </div>
-                </div>
+                {isLogin ? (
+                    <>
+                        <div>{children}</div>
+                        <div style={{ display: 'flex' }}>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                }}
+                            >
+                                {users}
+                                {revenue}
+                            </div>
+                            <div style={{ display: 'flex', flex: 1 }}>
+                                {notifications}
+                            </div>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <Login />
+                        {login}
+                    </>
+                )}
             </body>
         </html>
     );
